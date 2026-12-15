@@ -65,4 +65,4 @@ Group project by a team of four: Frank Ma, Jaskirat Singh, Saba Soghraty and Sam
 
 ## License
 
-MIT License, as stated by the original README. The repository does not yet contain a LICENSE file.
+Released under the MIT License. See [LICENSE](LICENSE).
