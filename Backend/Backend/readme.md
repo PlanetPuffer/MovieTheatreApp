@@ -5,7 +5,7 @@ This is the backend service for the Movie Ticket Reservation system, built using
 
 ### **Prerequisites**
 
-1. **IntelliJ IDEA**: This project is optimized for development using IntelliJ IDEA.
+1. **IntelliJ IDEA** (optional): any IDE or the Maven wrapper works.
 2. **MySQL Database**: The project uses MySQL as the database. Ensure that you have MySQL installed and running on your system.
 3. **Java Development Kit (JDK)**: Version 17 or higher is required.
 
@@ -14,44 +14,31 @@ This is the backend service for the Movie Ticket Reservation system, built using
 
 **1. Clone the Repository**
 
-Clone the repository to your local machine.
-
-```other
-git clone https://github.com/sabasgh/backEnd.git
-cd movie-ticket-reservation
+```bash
+git clone https://github.com/PlanetPuffer/MovieTheatreApp.git
+cd MovieTheatreApp/Backend/Backend/movie-ticket-reservation
 ```
-
 
 **2. Configure the Database**
 
-Update the database username and password in the application.properties file located at src/main/resources.
+Create an empty MySQL database named `movie_ticket_reservation`, then provide your credentials through environment variables (see `.env.example`):
 
-```other
-spring.datasource.url=jdbc:mysql://localhost:3306/movie_ticket_reservation
-spring.datasource.username=<your-database-username>
-spring.datasource.password=<your-database-password>
-spring.jpa.hibernate.ddl-auto=update
+```bash
+export DB_USERNAME=root
+export DB_PASSWORD=<your-database-password>
+# optional, defaults to jdbc:mysql://localhost:3306/movie_ticket_reservation
+export DB_URL=jdbc:mysql://localhost:3306/movie_ticket_reservation
 ```
 
+The application seeds movies, theatres and showtimes on startup.
 
-Replace add with your MySQL credentials.
+**3. Build and Run**
 
-The program itself automatically adds the entries for the movies and showtimes. You can also utilize the sql dump file that we have provided.
-
-**3. Build the Project**
-
-Open the project in IntelliJ IDEA and build the program.
-
-**4. Run the Application**
-
-Run the application using the following command:
-
-```other
+```bash
 ./mvnw spring-boot:run
 ```
 
-
-Alternatively, you can run the application directly from IntelliJ IDEA by selecting the main class and clicking **Run**. Usually this method works better.
+You can also open the project in IntelliJ IDEA and run `MovieTicketReservationApplication`.
 
 **5. Database Schema**
 
@@ -65,11 +52,6 @@ Once the application is running, you can test the APIs using tools like **Postma
 http://localhost:8080
 ```
 
-
-**Key Note:**
-
-
-- **Database Configuration**: Update application.properties with your MySQL credentials as described above.
 
 **Troubleshooting**
 

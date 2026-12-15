@@ -1,51 +1,64 @@
 # Movie Ticket App
 
-Movie Ticket App is a modern web application designed to simplify the movie ticket booking experience. Built with React for the frontend and Spring Boot for the backend, it provides a seamless and efficient way to search for movies, check showtimes, and book tickets.
+A movie ticket booking web application with a React frontend and a Spring Boot REST backend.
 
-## Design document
-[Design document](./assets/DesignDoc-Group16-Final.pdf)
+![Homepage](assets/homepage.png)
 
+## What it does
 
-## Demo
+- Browse movies and theatres, and view showtimes and seat availability
+- Reserve seats and book tickets, with credit and debit card payment strategies
+- Register and sign in as a user, and view or cancel tickets
+- Create notifications for a user
 
-Explore the application through the following screenshots:
+Screenshots: [search page](assets/searchpage.png), [ticket page](assets/ticketpage.png). The design document is in [assets/DesignDoc-Group16-Final.pdf](assets/DesignDoc-Group16-Final.pdf).
 
-### Homepage
-![Homepage](./assets/homepage.png)
+## Tech stack
 
-### Search Page
-![Search Page](./assets/searchpage.png)
+- Frontend: React
+- Backend: Java 17+, Spring Boot 3.3, Spring Data JPA, Maven
+- Database: MySQL
 
-### Ticket Viewing Page
-![Ticket Page](./assets/ticketpage.png)
-## Technologies Used
+## Running the backend
 
+Create an empty MySQL database named `movie_ticket_reservation`, then set your credentials in the environment (see [`.env.example`](Backend/Backend/movie-ticket-reservation/.env.example)) and start the server:
 
-- **React:** Used to build a responsive and dynamic user interface.
-- **Spring Boot:** Provides a robust backend with RESTful services.
-- Additional libraries and tools to enhance functionality and user experience.
-- Stores movies, user accounts, theatres, payment info. 
-## Project Structure
+```bash
+cd Backend/Backend/movie-ticket-reservation
+export DB_USERNAME=root
+export DB_PASSWORD=<your-password>
+./mvnw spring-boot:run
+```
 
-The application is organized into two main parts:
+The API listens on `http://localhost:8080` and allows CORS from `http://localhost:3000`. Tables are created and seeded with movies, theatres and showtimes on startup. More detail is in [Backend/Backend/readme.md](Backend/Backend/readme.md).
 
-- **Frontend:** Contains the React application. Detailed setup and usage instructions are provided in the README file within the frontend folder.
-- **Backend:** Contains the Spring Boot application. Refer to the README file in the backend folder for installation and deployment instructions.
+## API overview
 
-## Getting Started
+| Resource | Endpoints |
+|---|---|
+| Movies | `GET /movies/`, `GET /movies/{id}` |
+| Theatres | `GET /theatres/`, `GET /theatres/{id}/showtimes` |
+| Showtimes | `GET /showtimes/seats/{id}` |
+| Seats | `POST /seats/reserve` |
+| Tickets | `POST /tickets/`, `GET /tickets/{id}`, `GET /tickets/cancel/{id}` |
+| Payments | `POST /payments/` |
+| Users | `POST /users/register`, `POST /users/login`, `GET` and `PUT /users/{id}` |
+| Notifications | `POST /notifications/` |
 
-For comprehensive instructions on how to install, configure, and run each part of the application, please refer to the respective README files in the `frontend` and `backend` directories.
+## Project structure
 
-## Contribution
+```
+Backend/Backend/movie-ticket-reservation/   Spring Boot application
+Frontend/                                   React client (linked as a submodule reference)
+assets/                                     design document and screenshots
+```
 
-This project was made in a team of four as part of a group project. 
-Members:
-- Frank Ma (Me),
-- Jaskirat Singh, 
-- Saba Soghraty, 
-- Samin Hazeri
+The React source is referenced as a git submodule pointer that has no `.gitmodules` entry, so it is not checked out with this repository.
 
+## Credits
+
+Group project by a team of four: Frank Ma, Jaskirat Singh, Saba Soghraty and Samin Hazeri.
 
 ## License
 
-This project is licensed under the MIT License.
+MIT License, as stated by the original README. The repository does not yet contain a LICENSE file.
