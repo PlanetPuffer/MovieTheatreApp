@@ -30,6 +30,10 @@ export DB_PASSWORD=<your-password>
 ./mvnw spring-boot:run
 ```
 
+Spring does not load `.env` files: the values in `.env.example` must be exported in your shell (or set in your IDE run configuration).
+
+Warning: `spring.jpa.hibernate.ddl-auto=create` drops and recreates the tables on every start, so existing data is lost.
+
 The API listens on `http://localhost:8080` and allows CORS from `http://localhost:3000`. Tables are created and seeded with movies, theatres and showtimes on startup. More detail is in [Backend/Backend/readme.md](Backend/Backend/readme.md).
 
 ## API overview

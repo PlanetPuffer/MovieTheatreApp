@@ -30,6 +30,10 @@ export DB_PASSWORD=<your-database-password>
 export DB_URL=jdbc:mysql://localhost:3306/movie_ticket_reservation
 ```
 
+Spring does not load `.env` files: the values in `.env.example` must be exported in your shell (or set in your IDE run configuration).
+
+Warning: `spring.jpa.hibernate.ddl-auto=create` drops and recreates the tables on every start, so existing data is lost.
+
 The application seeds movies, theatres and showtimes on startup.
 
 **3. Build and Run**
